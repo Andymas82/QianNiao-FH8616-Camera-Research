@@ -1,5 +1,13 @@
 # SSH research milestone
 
+## Experimental procedure — use at your own risk
+
+This research is provided for informational and educational purposes only. The reported experiment was performed on a personally owned QianNiao QN-L23PA0904 camera (hardware ID QN-IPC-FH8616), running firmware version 20250721.1640.
+
+Compatibility with other models, hardware revisions or firmware versions is not guaranteed. Modifying embedded devices may cause malfunction, data loss or permanent damage. Only perform experiments on devices you own or have explicit permission to investigate. Any modifications are performed at your own risk. To the extent permitted by applicable law, the authors accept no liability for device damage, data loss or misuse.
+
+Keep research devices on an isolated local network, verify software provenance and retain a recovery plan. This notice does not override applicable law or third-party license terms.
+
 On 1 December 2026, the owner successfully connected to the second test camera using an owner-installed static ARMv6 Dropbear 2025.88 build, ED25519 public-key authentication and TCP port 2222. The BusyBox shell prompt was `[/app]#` and the session reached root. RTSP and ONVIF remained reachable.
 
 ## Deployment record
