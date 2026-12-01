@@ -17,3 +17,17 @@ Verify the host key independently and use only your own key. Once authenticated,
 ## Remaining work
 
 Document the exact reproducible installation and recovery steps after reviewing the original files; verify reboot persistence and binary provenance. Do not assume compatibility with other firmware versions.
+
+## External microSD and archive handling
+
+The deployment experiment used a removable FAT32 microSD card prepared on a PC, not an ordinary network installation. The diagnostic boot log records an SDHC card of approximately 7.42 GiB and a partition `mmcblk0p1`; the card was mounted at `/mnt/sd`. Archive preparation and extraction were part of the experiment. The exact deployment archive name, format, directory layout, extraction location and commands have not yet been recovered from the original installation record. Do not confuse the deployment archive with the upstream source tarball below. These details remain pending verification rather than being presented as tested instructions.
+
+## Binary provenance
+
+- Official Dropbear project: https://matt.ucc.asn.au/dropbear/dropbear.html
+- Official source archive for the tested version: https://matt.ucc.asn.au/dropbear/releases/dropbear-2025.88.tar.bz2 (source code, not an executable).
+- Third-party static Linux binaries catalog: https://kuba.szczodrzynski.pl/tools/linux-static-binaries/ — select Dropbear under armv6. This is the build provider's own website, not an official Linux or Dropbear distribution channel.
+
+The catalog identifies its ARMv6 build as Dropbear 2025.88, ELF32 ARM EABI5, static PIE, stripped, target ARM1176JZF-S. Published SHA-1: `c26c75d1f2cde163d9f53fcd821f6e3f4ede8602`.
+
+This digest is useful for identifying the historical build, not for establishing trust or proving safety. Prefer independently verified upstream source and a reproducible build; check current upstream security releases before deployment. The repository does not redistribute executable files or private keys.
