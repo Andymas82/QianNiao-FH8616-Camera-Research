@@ -11,7 +11,7 @@ This independent research project explores inexpensive QianNiao cameras using lo
 ## Highlights
 
 - Local RTSP video playback without relying on the companion app for playback.
-- PTZ control from Windows PowerShell and Android Termux.
+- PTZ control from Windows PowerShell.
 - ONVIF home-position experiments.
 - Embedded Linux diagnostics and filesystem observations.
 - Identification and unpacking of UPX-packed ARM firmware executables.
@@ -47,6 +47,7 @@ For a camera you own, connected to a trusted local network:
 |---|---|
 | [Hardware and firmware](docs/hardware.md) | Chipset, sensor, filesystem |
 | [Firmware binary unpacking](docs/firmware-unpacking.md) | UPX-packed executables, commands and SHA-256 fingerprints |
+| [Linux diagnostics](docs/linux-diagnostics.md) | Kernel, libraries, processes and imaging configuration |
 | [Network services](docs/network-services.md) | Observed ports and service status |
 | [RTSP playback](docs/rtsp.md) | Local video access |
 | [ONVIF PTZ](docs/onvif-ptz.md) | Movement, presets and imaging |
@@ -66,6 +67,10 @@ For a camera you own, connected to a trusted local network:
 | SSH persistence after reboot | Not verified |
 | Image rotation persistence | Not verified |
 | Manual night-mode control | Open investigation |
+
+## Reproducibility limits
+
+RTSP and the offline UPX workflow are documented with concrete examples. The original Windows PTZ command transcript, exact SD-based SSH installation procedure and original executable extraction record are still missing. This is a research record, not yet a complete factory-to-SSH tutorial.
 
 ## Real-world application
 
