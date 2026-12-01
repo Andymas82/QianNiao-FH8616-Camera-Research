@@ -12,7 +12,7 @@ On 1 December 2026, the owner successfully connected to the second test camera u
 
 ## Deployment record
 
-The experiment involved a FAT32 microSD card and locally supplied Dropbear executable and public key. The original executable and installation script are not redistributed in this initial release: cold-boot behavior and rollback procedure still need verification. No factory SSH support is implied.
+The experiment involved a FAT32 microSD card and locally supplied Dropbear executable and public key. The original executable and installation script are not redistributed in this initial release: the initial cold-boot test has since succeeded with the card installed; rollback remains untested. No factory SSH support is implied.
 
 ## Connect to an already configured camera
 
@@ -24,11 +24,11 @@ Verify the host key independently and use only your own key. Once authenticated,
 
 ## Remaining work
 
-Document the exact reproducible installation and recovery steps after reviewing the original files; verify reboot persistence and binary provenance. Do not assume compatibility with other firmware versions.
+Document the exact reproducible installation and recovery steps after reviewing the original files; verify recovery, operation without the SD card and binary provenance. Do not assume compatibility with other firmware versions.
 
 ## External microSD and archive handling
 
-The deployment experiment used a removable FAT32 microSD card prepared on a PC, not an ordinary network installation. The diagnostic boot log records an SDHC card of approximately 7.42 GiB and a partition `mmcblk0p1`; the card was mounted at `/mnt/sd`. The separate unpacking experiment concerned UPX-packed vendor executables, not a confirmed SSH deployment archive. See [firmware binary unpacking](firmware-unpacking.md). The original deployment transcript confirms use of an external card, a delayed background startup, a temporary working directory and a key-only SSH listener. The original script has now been recovered; cold-boot persistence and recovery remain unverified.
+The deployment experiment used a removable FAT32 microSD card prepared on a PC, not an ordinary network installation. The diagnostic boot log records an SDHC card of approximately 7.42 GiB and a partition `mmcblk0p1`; the card was mounted at `/mnt/sd`. The separate unpacking experiment concerned UPX-packed vendor executables, not a confirmed SSH deployment archive. See [firmware binary unpacking](firmware-unpacking.md). The original deployment transcript confirms use of an external card, a delayed background startup, a temporary working directory and a key-only SSH listener. The original script has now been recovered; cold-boot SSH availability and subsequent server identity persistence have now been demonstrated on CAM2; recovery remains unverified.
 
 ## Binary provenance
 
@@ -45,3 +45,15 @@ This digest is useful for identifying the historical build, not for establishing
 The original Windows PowerShell transcript confirms that the external FAT32 microSD was prepared using ASCII text with LF line endings. The experiment used an owner-supplied Dropbear executable and public key. The startup script waited 30 seconds, copied the executable and key into `/tmp/camssh`, applied restrictive file permissions, checked the key was nonempty, and recorded startup diagnostics to `ssh_server.log` on the card. The server used public-key authentication only, disabled port forwarding, listened on the camera's local address at port 2222, and set a 600-second idle timeout.
 
 Replace `YOUR-CAM-IP` in connection examples with the actual local IP address of your camera. The complete device-specific bootstrap is not published here; the connection example assumes an already authorized and configured SSH service. No private keys or device addresses are included.
+
+## Follow-up: persistent SSH server identity (1 December 2026)
+
+CAM2 resumed RTSP colour video and SSH service after an initial full power cycle with the microSD card installed. However, the Windows SSH client reported a changed ED25519 server host key. This was distinct from the unchanged client authentication key.
+
+Read-only diagnostics located the server host key in volatile storage at `/tmp/dropbear_ed25519_host_key`. The running Dropbear configuration used automatic host-key generation. Its built-in help confirmed explicit host-key selection support. The writable JFFS2 user-data partition had approximately 268 KiB available; the removable card was FAT32.
+
+The owner retained the existing server identity in protected persistent storage, backed up the startup configuration, and configured the already installed SSH service to reuse that identity rather than generate a fresh one. Key-only authentication and disabled remote forwarding were retained. No private key contents, digests, local addresses or complete device-specific bootstrap are published here.
+
+After shutdown and restart, a new SSH connection successfully executed `uptime` without a host-key change warning or a password prompt. The reported uptime was one minute. Host-key checking remained enabled; no further known_hosts removal was necessary. The SSH connection reset during shutdown was expected. Physical power-cycle details for this final identity test were not independently recorded.
+
+This confirms server identity persistence on the tested unit with the SD-based setup in place. It does not establish factory SSH support, operation without the card, recovery behavior, or compatibility with CAM1. The colour image was confirmed after the initial power cycle; its status after the final SSH identity test was not separately recorded.
