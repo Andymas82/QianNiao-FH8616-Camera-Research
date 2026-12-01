@@ -1,2 +1,82 @@
-# QianNiao-FH8616-Camera-Research
-Reverse engineering a $6 Wi-Fi PTZ camera. RTSP, ONVIF, embedded Linux, firmware research and local control
+# Beyond the $6 IP Camera
+
+**QianNiao FH8616 — local control, embedded Linux and camera research**
+
+![Platform](https://img.shields.io/badge/platform-FH8616-blue) ![RTSP](https://img.shields.io/badge/RTSP-tested-brightgreen) ![ONVIF](https://img.shields.io/badge/ONVIF-tested-brightgreen) ![SSH](https://img.shields.io/badge/SSH-demonstrated-brightgreen) ![License](https://img.shields.io/badge/license-MIT-blue)
+
+What can a six-dollar Wi-Fi PTZ camera do beyond its companion mobile app?
+
+This independent research project explores inexpensive QianNiao cameras using local networking, standard camera protocols and embedded Linux diagnostics. Two personally owned units were investigated in November–December 2026.
+
+## Highlights
+
+- Local RTSP video playback without relying on the companion app for playback.
+- PTZ control from Windows PowerShell and Android Termux.
+- ONVIF home-position experiments.
+- Embedded Linux diagnostics and filesystem observations.
+- Successful local SSH public-key login to a research unit running an owner-installed Dropbear build.
+
+## Tested hardware
+
+| Item | Observation |
+|---|---|
+| Camera | QianNiao QN-L23PA0904 |
+| Hardware ID | QN-IPC-FH8616 |
+| Firmware | 20250721.1640 |
+| Companion app | V360 Pro |
+| Processor | Fullhan FH8616 / ARMv6L |
+| RTSP | TCP 8554 |
+| ONVIF | TCP 6688 |
+| Research SSH | TCP 2222, after local installation |
+
+These observations are specific to the tested units. Similar-looking cameras may use different hardware or firmware.
+
+## Quick start
+
+For a camera you own, connected to a trusted local network:
+
+1. Check the known network services with [Test-CameraPorts.ps1](scripts/powershell/Test-CameraPorts.ps1).
+2. Open the RTSP stream using [the playback guide](docs/rtsp.md).
+3. Explore the standard control operations in [ONVIF PTZ](docs/onvif-ptz.md).
+4. Read the [SSH research notes](docs/ssh.md) and [hardware findings](docs/hardware.md).
+
+## Documentation
+
+| Guide | Contents |
+|---|---|
+| [Hardware and firmware](docs/hardware.md) | Chipset, sensor, filesystem |
+| [Network services](docs/network-services.md) | Observed ports and service status |
+| [RTSP playback](docs/rtsp.md) | Local video access |
+| [ONVIF PTZ](docs/onvif-ptz.md) | Movement, presets and imaging |
+| [SSH research](docs/ssh.md) | Embedded Linux access milestone and limitations |
+| [Research timeline](docs/research-timeline.md) | Experimental history |
+| [Security](SECURITY.md) | Safe handling of devices and research artifacts |
+
+## Research status
+
+| Feature | Status |
+|---|---|
+| RTSP playback | Demonstrated |
+| Local PTZ movement | Demonstrated |
+| PTZ home preset | Reported working in earlier tests |
+| SSH key login | Demonstrated after local installation |
+| Reproducible SSH installation package | Pending source review |
+| SSH persistence after reboot | Not verified |
+| Image rotation persistence | Not verified |
+| Manual night-mode control | Open investigation |
+
+## Real-world application
+
+This research was motivated by the possibilities of low-cost cameras for interactive live experiences.
+
+Explore one application at **[XmasMess.com](https://xmasmess.com)**.
+
+This repository is standalone and does not contain the application's private implementation.
+
+## Responsible research
+
+Use these materials only with devices you own or have permission to investigate. Keep camera services on a trusted LAN. Do not publish private keys, credentials, device configuration databases or proprietary firmware. See [SECURITY.md](SECURITY.md).
+
+## License
+
+MIT for original repository documentation and scripts. Third-party firmware and binaries are not included or relicensed.
