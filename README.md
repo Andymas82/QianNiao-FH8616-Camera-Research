@@ -14,6 +14,7 @@ This independent research project explores inexpensive QianNiao cameras using lo
 - PTZ control from Windows PowerShell and Android Termux.
 - ONVIF home-position experiments.
 - Embedded Linux diagnostics and filesystem observations.
+- Identification and unpacking of UPX-packed ARM firmware executables.
 - Successful local SSH public-key login to a research unit running an owner-installed Dropbear build.
 
 ## Tested hardware
@@ -45,6 +46,7 @@ For a camera you own, connected to a trusted local network:
 | Guide | Contents |
 |---|---|
 | [Hardware and firmware](docs/hardware.md) | Chipset, sensor, filesystem |
+| [Firmware binary unpacking](docs/firmware-unpacking.md) | UPX-packed executables, commands and SHA-256 fingerprints |
 | [Network services](docs/network-services.md) | Observed ports and service status |
 | [RTSP playback](docs/rtsp.md) | Local video access |
 | [ONVIF PTZ](docs/onvif-ptz.md) | Movement, presets and imaging |
