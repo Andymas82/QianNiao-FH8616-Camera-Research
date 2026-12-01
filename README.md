@@ -16,6 +16,8 @@ This independent research project explores inexpensive QianNiao cameras using lo
 - Embedded Linux diagnostics and filesystem observations.
 - Identification and unpacking of UPX-packed ARM firmware executables.
 - Successful local SSH public-key login to a research unit running an owner-installed Dropbear build.
+- Stable SSH server identity after restart on CAM2, without disabling host-key verification.
+- Colour video observed after dark and after an initial power cycle on CAM2.
 
 ## Tested hardware
 
@@ -64,9 +66,9 @@ For a camera you own, connected to a trusted local network:
 | PTZ home preset | Reported working in earlier tests |
 | SSH key login | Demonstrated after local installation |
 | Reproducible SSH installation package | Pending source review |
-| SSH persistence after reboot | Not verified |
+| SSH persistence after reboot | Demonstrated on CAM2 with microSD installed |
 | Image rotation persistence | Not verified |
-| Manual night-mode control | Open investigation |
+| Colour imaging after dark | Demonstrated on CAM2, including an initial power cycle; full imaging configuration reproducibility remains open |
 
 ## Reproducibility limits
 
