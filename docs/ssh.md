@@ -20,7 +20,7 @@ Document the exact reproducible installation and recovery steps after reviewing 
 
 ## External microSD and archive handling
 
-The deployment experiment used a removable FAT32 microSD card prepared on a PC, not an ordinary network installation. The diagnostic boot log records an SDHC card of approximately 7.42 GiB and a partition `mmcblk0p1`; the card was mounted at `/mnt/sd`. Archive preparation and extraction were part of the experiment. The exact deployment archive name, format, directory layout, extraction location and commands have not yet been recovered from the original installation record. Do not confuse the deployment archive with the upstream source tarball below. These details remain pending verification rather than being presented as tested instructions.
+The deployment experiment used a removable FAT32 microSD card prepared on a PC, not an ordinary network installation. The diagnostic boot log records an SDHC card of approximately 7.42 GiB and a partition `mmcblk0p1`; the card was mounted at `/mnt/sd`. The separate unpacking experiment concerned UPX-packed vendor executables, not a confirmed SSH deployment archive. See [firmware binary unpacking](firmware-unpacking.md). The precise SSH card layout and startup procedure remain pending verification.
 
 ## Binary provenance
 
