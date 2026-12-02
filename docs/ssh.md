@@ -57,3 +57,7 @@ The owner retained the existing server identity in protected persistent storage,
 After shutdown and restart, a new SSH connection successfully executed `uptime` without a host-key change warning or a password prompt. The reported uptime was one minute. Host-key checking remained enabled; no further known_hosts removal was necessary. The SSH connection reset during shutdown was expected. Physical power-cycle details for this final identity test were not independently recorded.
 
 This confirms server identity persistence on the tested unit with the SD-based setup in place. It does not establish factory SSH support, operation without the card, recovery behavior, or compatibility with CAM1. The colour image was confirmed after the initial power cycle; its status after the final SSH identity test was not separately recorded.
+
+## Replication on CAM1 (2 December 2026)
+
+A second owned unit successfully booted with a nominal 256 MB FAT32 card, independently generated ED25519 client keys and Dropbear 2025.88. Root login succeeded; RTSP and ONVIF ports were reachable. Its individual server identity was retained in protected JFFS2 storage and verified after restart by matching checksum and successful login without a reported host-key warning. CAM2's card-free boot left SSH unavailable despite successful ping; reinserting the card restored SSH. Full installation automation and recovery remain unverified.
