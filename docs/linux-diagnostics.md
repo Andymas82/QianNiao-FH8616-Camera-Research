@@ -55,4 +55,20 @@ The original SD diagnostic completed successfully. Its log also confirmed the fa
 
 ## Limitations
 
-Manual night-mode control and image-flip persistence are not established. The exact original SSH installer and extraction workflow are not available in the recovered transcript. No claim is made that the factory-to-SSH process can yet be reproduced from this repository alone.
+Forced DAY commands were subsequently tested on both units; see [day/night mode](day-night-mode.md). Image-flip persistence and independent IR illumination remain unverified. The exact original SSH installer and extraction workflow are not available in the recovered transcript. No claim is made that the factory-to-SSH process can yet be reproduced from this repository alone.
+
+## Configuration inventory (2 December 2026)
+
+CAM2 contained three factory application configurations in the read-only /app filesystem: `/app/abin/app.cfg`, `/app/prodid/PYNWN-01/config/app.cfg`, and `/app/prodid/unknown/config/app.cfg`. All three reported identical selected defaults:
+
+```ini
+cloud_enable=yes
+cloud_qn=yes
+onvif=no
+rtsp=auto
+rtsp_audio=yes
+smart_ir=yes
+web=no
+```
+
+The writable JFFS2 partition `/app/userdata` contains `ipc.db` and `user_setting`. Their format and support for persistent local-service configuration remain unverified. No factory configuration or database was modified. CAM1 reported 272 KiB free in this partition and a 234.9 MiB mounted FAT32 card. See [RTSP card removal experiment](rtsp.md).
