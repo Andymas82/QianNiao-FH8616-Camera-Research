@@ -15,9 +15,10 @@ This independent research project explores inexpensive QianNiao cameras using lo
 - ONVIF home-position experiments.
 - Embedded Linux diagnostics and filesystem observations.
 - Identification and unpacking of UPX-packed ARM firmware executables.
-- Successful local SSH public-key login to a research unit running an owner-installed Dropbear build.
-- Stable SSH server identity after restart on CAM2, without disabling host-key verification.
-- Colour video observed after dark and after an initial power cycle on CAM2.
+- Successful local SSH public-key login to both research units running an owner-installed Dropbear build.
+- Stable SSH server identity after restart on both units, without disabling host-key verification.
+- Colour video observed after dark and after an initial power cycle on CAM2; forced DAY commands accepted on both units.
+- Successful service startup on a nominal 256 MB FAT32 card; card-free boot on CAM2 left local services unavailable.
 
 ## Tested hardware
 
@@ -53,6 +54,7 @@ For a camera you own, connected to a trusted local network:
 | [Network services](docs/network-services.md) | Observed ports and service status |
 | [RTSP playback](docs/rtsp.md) | SD card app.cfg, local video access and VLC playback |
 | [ONVIF PTZ](docs/onvif-ptz.md) | Movement, presets and imaging |
+| [Day/night mode](docs/day-night-mode.md) | Forced DAY commands, illumination and persistence limits |
 | [SSH research](docs/ssh.md) | Embedded Linux access milestone and limitations |
 | [Research timeline](docs/research-timeline.md) | Experimental history |
 | [Security](SECURITY.md) | Safe handling of devices and research artifacts |
@@ -66,9 +68,10 @@ For a camera you own, connected to a trusted local network:
 | PTZ home preset | Reported working in earlier tests |
 | SSH key login | Demonstrated after local installation |
 | Reproducible SSH installation package | Pending source review |
-| SSH persistence after reboot | Demonstrated on CAM2 with microSD installed |
+| SSH persistence after reboot | Demonstrated on both units with SD installed |
+| Local services without SD card | Unavailable on tested CAM2 card-free boot |
 | Image rotation persistence | Not verified |
-| Colour imaging after dark | Demonstrated on CAM2, including an initial power cycle; full imaging configuration reproducibility remains open |
+| Colour imaging after dark | Demonstrated on CAM2, including an initial power cycle; commands accepted on CAM1; its low-light and persistence checks remain open |
 
 ## Reproducibility limits
 
