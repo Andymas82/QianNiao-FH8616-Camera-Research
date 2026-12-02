@@ -39,7 +39,7 @@ These observations are specific to the tested units. Similar-looking cameras may
 For a camera you own, connected to a trusted local network:
 
 1. Check the known network services with [Test-CameraPorts.ps1](scripts/powershell/Test-CameraPorts.ps1).
-2. Open the RTSP stream using [the playback guide](docs/rtsp.md).
+2. Prepare the FAT32 microSD application configuration and open the RTSP stream using [the configuration and playback guide](docs/rtsp.md).
 3. Explore the standard control operations in [ONVIF PTZ](docs/onvif-ptz.md).
 4. Read the [SSH research notes](docs/ssh.md) and [hardware findings](docs/hardware.md).
 
@@ -51,7 +51,7 @@ For a camera you own, connected to a trusted local network:
 | [Firmware binary unpacking](docs/firmware-unpacking.md) | UPX-packed executables, commands and SHA-256 fingerprints |
 | [Linux diagnostics](docs/linux-diagnostics.md) | Kernel, libraries, processes and imaging configuration |
 | [Network services](docs/network-services.md) | Observed ports and service status |
-| [RTSP playback](docs/rtsp.md) | Local video access |
+| [RTSP playback](docs/rtsp.md) | SD card app.cfg, local video access and VLC playback |
 | [ONVIF PTZ](docs/onvif-ptz.md) | Movement, presets and imaging |
 | [SSH research](docs/ssh.md) | Embedded Linux access milestone and limitations |
 | [Research timeline](docs/research-timeline.md) | Experimental history |
