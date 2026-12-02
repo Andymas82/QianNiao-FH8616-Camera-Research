@@ -18,7 +18,7 @@ web=yes
 
 For an owned camera, power it off before inserting the card, then start it on a trusted isolated LAN. Check that TCP port 8554 is reachable and open the stream in VLC as described below. ONVIF was observed on TCP 6688. Do not forward camera ports to the internet.
 
-This is the exact configuration observed on the working CAM2, not proof that every option is necessary or that every setting is honored. `board.cfg` was part of separate experiments; its usefulness was not confirmed and it is not recommended for replication. `smart_ir=no` alone does not establish permanent colour mode. The exact persistent colour-mode procedure remains to be documented. CAM1's card file was recreated at 86 bytes, but boot and playback with this configuration have not yet been verified.
+This is the exact configuration observed on the working CAM2, not proof that every option is necessary or that every setting is honored. `board.cfg` was part of separate experiments; its usefulness was not confirmed and it is not recommended for replication. `smart_ir=no` alone does not establish permanent colour mode. See [day/night mode](day-night-mode.md) for the tested imaging commands. CAM1 booted with the recreated 86-byte configuration and both RTSP and ONVIF ports were reachable. Actual playback in that specific boot was not separately recorded.
 
 ## Playback
 
@@ -52,3 +52,9 @@ rtsp://admin:admin123456@YOUR-CAM-IP:8554/profile0
 These are previously reported credentials, not an original discovery of this project. The original research reference has not yet been identified. Change the default password where supported and keep the camera on a trusted local network. Compatibility with other firmware versions is not guaranteed.
 
 Replace `YOUR-CAM-IP` with the actual local IP address of your camera.
+
+## Card removal experiment (2 December 2026)
+
+CAM2 was shut down, the card removed, and the camera powered on. Wi-Fi and ICMP ping remained available (4/4 replies), but TCP ports 8554, 6688 and 2222 were unreachable and VLC playback failed. SSH returned after card reinsertion and restart. This supports a boot-time dependency on the SD configuration for local services in the tested setup; the exact configuration-loading mechanism and a card-free alternative remain unverified.
+
+CAM1 also successfully booted using a nominal 256 MB FAT32 card (234.9 MiB mounted capacity). No large recording card is necessary for the observed local service startup.
