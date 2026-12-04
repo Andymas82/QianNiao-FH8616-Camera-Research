@@ -67,7 +67,6 @@ For a camera you own, connected to a trusted local network:
 | Feature | Status |
 |---|---|
 | RTSP playback | Demonstrated |
-| DOOM-ASCII on camera | First-level rendering demonstrated; concurrent livestream reported |
 | Local PTZ movement | Demonstrated |
 | PTZ home preset | Reported working in earlier tests |
 | SSH key login | Demonstrated after local installation |
@@ -76,6 +75,7 @@ For a camera you own, connected to a trusted local network:
 | Local services without SD card | Unavailable on tested CAM2 card-free boot |
 | Image rotation persistence | Not verified |
 | Colour imaging after dark | Demonstrated on CAM2, including an initial power cycle; commands accepted on CAM1; its low-light and persistence checks remain open |
+| DOOM-ASCII on camera | First-level rendering demonstrated; concurrent livestream reported |
 
 ## Reproducibility limits
 
