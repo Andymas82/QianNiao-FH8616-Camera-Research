@@ -10,7 +10,7 @@ This independent research project explores inexpensive QianNiao cameras using lo
 
 ## Highlights
 
-- Original DOOM shareware running natively on the FH8616 via SSH terminal rendering; see [the DOOM experiment](docs/doom.md).
+- Original DOOM shareware running natively on the FH8616 via SSH terminal rendering; see [the DOOM experiment](docs/doom.md) and [video demonstration (YouTube Shorts)](https://www.youtube.com/shorts/MVJxiNtdoxY).
 
 - Local RTSP video playback without relying on the companion app for playback.
 - PTZ control from Windows PowerShell.
