@@ -2,6 +2,34 @@
 
 Local PTZ control from Windows PowerShell and Android Termux was demonstrated. The tested ONVIF port was 6688. Discover service addresses and media profile tokens with an ONVIF client instead of assuming identical paths across firmware releases.
 
+## Local control without SSH
+
+PTZ uses the camera's built-in ONVIF service. Root access and an installed SSH server are not required. Enable ONVIF using the [SD card configuration](rtsp.md), then connect from a trusted local network.
+
+Observed parameters on the tested firmware:
+
+| Parameter | Value |
+|---|---|
+| PTZ endpoint | `http://YOUR-CAM-IP:6688/onvif/ptz_service` |
+| Media profile token | `PROFILE_000` |
+| Authentication | HTTP Digest |
+| Message format | SOAP/XML |
+
+## Windows PowerShell example
+
+The [Control-CameraPTZ.ps1](../scripts/powershell/Control-CameraPTZ.ps1) script reconstructs the previously demonstrated movement workflow. The standalone script has not yet been re-tested against the physical camera. Run from the repository root in Windows PowerShell, replacing the example IP with your camera address.
+
+```powershell
+$cred = Get-Credential
+.\scripts\powershell\Control-CameraPTZ.ps1 -CameraIP 192.168.1.100 -Direction Left -Credential $cred
+.\scripts\powershell\Control-CameraPTZ.ps1 -CameraIP 192.168.1.100 -Direction Right -Credential $cred
+.\scripts\powershell\Control-CameraPTZ.ps1 -CameraIP 192.168.1.100 -Direction Up -Credential $cred
+.\scripts\powershell\Control-CameraPTZ.ps1 -CameraIP 192.168.1.100 -Direction Down -Credential $cred
+.\scripts\powershell\Control-CameraPTZ.ps1 -CameraIP 192.168.1.100 -Direction Stop -Credential $cred
+```
+
+The script sends `ContinuousMove` with a one-second requested timeout and attempts `Stop` in a `finally` block. Default speed is 0.25 and default movement duration is 500 ms. Verify direction and stop behavior before extended use. Credentials are supplied interactively; no camera password is embedded in the script.
+
 ## Movement
 
 Use ONVIF `ContinuousMove` followed by `Stop`, or a supported relative movement operation. Verify axis direction and velocity range on your own unit; mounting orientation can change perceived movement.
