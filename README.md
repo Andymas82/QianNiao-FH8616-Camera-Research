@@ -35,8 +35,8 @@ This independent research project explores inexpensive QianNiao cameras using lo
 | Firmware | 20250721.1640 |
 | Companion app | V360 Pro |
 | Processor | Fullhan FH8616 / ARMv6L |
-| Detected sensor input (CAM2) | 1600 × 1200 (1.92 MP) |
-| Current ISP / RTSP output (CAM2) | 1280 × 720 (0.92 MP) |
+| Detected sensor input | 1600 × 1200 (1.92 MP) |
+| Current ISP / RTSP output | 1280 × 720 (0.92 MP) |
 | RTSP | TCP 8554 |
 | ONVIF | TCP 6688 |
 | Research SSH | TCP 2222, after local installation |
