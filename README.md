@@ -10,6 +10,8 @@ This independent research project explores inexpensive QianNiao cameras using lo
 
 ## Highlights
 
+- Original DOOM shareware running natively on the FH8616 via SSH terminal rendering; see [the DOOM experiment](docs/doom.md).
+
 - Local RTSP video playback without relying on the companion app for playback.
 - PTZ control from Windows PowerShell.
 - ONVIF home-position experiments.
@@ -56,6 +58,7 @@ For a camera you own, connected to a trusted local network:
 | [ONVIF PTZ](docs/onvif-ptz.md) | Movement, presets and imaging |
 | [Day/night mode](docs/day-night-mode.md) | Forced DAY commands, illumination and persistence limits |
 | [SSH research](docs/ssh.md) | Embedded Linux access milestone and limitations |
+| [DOOM on a $6 camera](docs/doom.md) | ARMv6 cross-compilation, terminal gameplay and limitations |
 | [Research timeline](docs/research-timeline.md) | Experimental history |
 | [Security](SECURITY.md) | Safe handling of devices and research artifacts |
 
@@ -64,6 +67,7 @@ For a camera you own, connected to a trusted local network:
 | Feature | Status |
 |---|---|
 | RTSP playback | Demonstrated |
+| DOOM-ASCII on camera | First-level rendering demonstrated; concurrent livestream reported |
 | Local PTZ movement | Demonstrated |
 | PTZ home preset | Reported working in earlier tests |
 | SSH key login | Demonstrated after local installation |
