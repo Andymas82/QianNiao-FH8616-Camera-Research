@@ -10,8 +10,6 @@ This independent research project explores inexpensive QianNiao cameras using lo
 
 ## Highlights
 
-- Original DOOM shareware running natively on the FH8616 via SSH terminal rendering; see [the DOOM experiment](docs/doom.md) and [video demonstration (YouTube Shorts)](https://www.youtube.com/shorts/MVJxiNtdoxY).
-
 - Local RTSP video playback without relying on the companion app for playback.
 - PTZ control from Windows PowerShell.
 - ONVIF home-position experiments.
@@ -23,6 +21,7 @@ This independent research project explores inexpensive QianNiao cameras using lo
 - Stable SSH server identity after restart on both units, without disabling host-key verification.
 - Colour video observed after dark and after an initial power cycle on CAM2; forced DAY commands accepted on both units.
 - Successful service startup on a nominal 256 MB FAT32 card; card-free boot on CAM2 left local services unavailable.
+- Original DOOM shareware running natively on the FH8616 via SSH terminal rendering; see [the DOOM experiment](docs/doom.md) and [video demonstration (YouTube Shorts)](https://www.youtube.com/shorts/MVJxiNtdoxY).
 
 ## Tested hardware
 
