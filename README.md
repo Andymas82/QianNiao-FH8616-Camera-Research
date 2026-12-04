@@ -14,7 +14,8 @@ This independent research project explores inexpensive QianNiao cameras using lo
 - PTZ control from Windows PowerShell.
 - ONVIF home-position experiments.
 - Embedded Linux diagnostics and filesystem observations.
-- Approximately 2 MP sensor input (1600 × 1200) verified on CAM2 despite 720p video output; see [hardware findings](docs/hardware.md#sensor-input-versus-video-output-2026-12-04).
+- Approximately 2 MP GC2375 sensor input (1600 × 1200) verified on CAM2 despite 720p video output; see [hardware findings](docs/hardware.md#sensor-input-versus-video-output-2026-12-04).
+- Direct uncompressed 1280 × 720 NV12 frame capture from VPU channel 0, bypassing H.264; native JPEG capture limited to 640 × 368 in tested configurations. See [imaging pipeline and capture experiments](docs/hardware.md#imaging-pipeline-and-direct-frame-capture-2026-12-04).
 - Local human-detection overlays, three embedded detection model files, runtime threshold queries and live AI diagnostics; see [AI research](docs/ai-detection.md).
 - Hidden local CLI command inventory and diagnostic monitor; see [hidden commands](docs/hidden-commands.md).
 - Identification and unpacking of UPX-packed ARM firmware executables.
@@ -73,6 +74,9 @@ For a camera you own, connected to a trusted local network:
 | Feature | Status |
 |---|---|
 | RTSP playback | Demonstrated |
+| Native JPEG capture | Demonstrated at 640 × 368 |
+| Uncompressed VPU frame capture | Demonstrated at 1280 × 720, NV12 |
+| Native 1600 × 1200 image capture | Not demonstrated; resolution override not attempted |
 | Local PTZ movement | Demonstrated |
 | PTZ home preset | Reported working in earlier tests |
 | SSH key login | Demonstrated after local installation |
