@@ -16,6 +16,8 @@ This independent research project explores inexpensive QianNiao cameras using lo
 - PTZ control from Windows PowerShell.
 - ONVIF home-position experiments.
 - Embedded Linux diagnostics and filesystem observations.
+- Local human-detection overlays, three embedded detection model files, runtime threshold queries and live AI diagnostics; see [AI research](docs/ai-detection.md).
+- Hidden local CLI command inventory and diagnostic monitor; see [hidden commands](docs/hidden-commands.md).
 - Identification and unpacking of UPX-packed ARM firmware executables.
 - Successful local SSH public-key login to both research units running an owner-installed Dropbear build.
 - Stable SSH server identity after restart on both units, without disabling host-key verification.
@@ -58,6 +60,8 @@ For a camera you own, connected to a trusted local network:
 | [ONVIF PTZ](docs/onvif-ptz.md) | Movement, presets and imaging |
 | [Day/night mode](docs/day-night-mode.md) | Forced DAY commands, illumination and persistence limits |
 | [SSH research](docs/ssh.md) | Embedded Linux access milestone and limitations |
+| [Built-in AI and object detection](docs/ai-detection.md) | Model files, thresholds, detector masks and experimental results |
+| [Hidden CLI commands](docs/hidden-commands.md) | Local commands, live diagnostics and verification limits |
 | [DOOM on a $6 camera](docs/doom.md) | ARMv6 cross-compilation, terminal gameplay and limitations |
 | [Research timeline](docs/research-timeline.md) | Experimental history |
 | [Security](SECURITY.md) | Safe handling of devices and research artifacts |
@@ -75,6 +79,11 @@ For a camera you own, connected to a trusted local network:
 | Local services without SD card | Unavailable on tested CAM2 card-free boot |
 | Image rotation persistence | Not verified |
 | Colour imaging after dark | Demonstrated on CAM2, including an initial power cycle; commands accepted on CAM1; its low-light and persistence checks remain open |
+| Local human detection and OSD | Human-following overlay observed; model-specific detection counts not yet captured |
+| Embedded AI models and runtime thresholds | Three model files and threshold queries verified |
+| Live AI diagnostics and motion coordinates | Demonstrated |
+| Face, vehicle, sound detection | Discovered; operational detection not conclusively verified |
+| QR scanning and people counting | Discovered, not tested |
 | DOOM-ASCII on camera | First-level rendering demonstrated; concurrent livestream reported |
 
 ## Reproducibility limits
