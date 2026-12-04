@@ -4,6 +4,10 @@
 
 The original DOOM shareware game was successfully launched on the camera itself using [DOOM-ASCII](https://github.com/wojciech-graj/doom-ascii) 0.3.2, with its display rendered in an SSH terminal on a Windows PC. The owner reported that the camera was simultaneously supplying video to a YouTube livestream via an external streaming pipeline.
 
+## Video demonstration
+
+[Watch DOOM running on the $6 IP camera via SSH (YouTube Shorts)](https://www.youtube.com/shorts/MVJxiNtdoxY)
+
 ## Tested environment
 
 | Item | Observed value |
