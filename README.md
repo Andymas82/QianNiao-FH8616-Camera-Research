@@ -14,6 +14,7 @@ This independent research project explores inexpensive QianNiao cameras using lo
 - PTZ control from Windows PowerShell.
 - ONVIF home-position experiments.
 - Embedded Linux diagnostics and filesystem observations.
+- Approximately 2 MP sensor input (1600 × 1200) verified on CAM2 despite 720p video output; see [hardware findings](docs/hardware.md#sensor-input-versus-video-output-2026-12-04).
 - Local human-detection overlays, three embedded detection model files, runtime threshold queries and live AI diagnostics; see [AI research](docs/ai-detection.md).
 - Hidden local CLI command inventory and diagnostic monitor; see [hidden commands](docs/hidden-commands.md).
 - Identification and unpacking of UPX-packed ARM firmware executables.
@@ -32,6 +33,8 @@ This independent research project explores inexpensive QianNiao cameras using lo
 | Firmware | 20250721.1640 |
 | Companion app | V360 Pro |
 | Processor | Fullhan FH8616 / ARMv6L |
+| Detected sensor input (CAM2) | 1600 × 1200 (1.92 MP) |
+| Current ISP / RTSP output (CAM2) | 1280 × 720 (0.92 MP) |
 | RTSP | TCP 8554 |
 | ONVIF | TCP 6688 |
 | Research SSH | TCP 2222, after local installation |
