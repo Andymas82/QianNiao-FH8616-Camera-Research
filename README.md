@@ -15,15 +15,15 @@ This independent research project explores inexpensive QianNiao cameras using lo
 - ONVIF home-position experiments.
 - Embedded Linux diagnostics and filesystem observations.
 - Local speaker playback of custom AAC audio and PC-generated text-to-speech over SSH; see [audio playback](docs/audio-playback.md).
-- Approximately 2 MP GC2375 sensor input (1600 × 1200) verified on CAM2 despite 720p video output; see [hardware findings](docs/hardware.md#sensor-input-versus-video-output-2026-12-04).
+- Approximately 2 MP GC2375 sensor input (1600 × 1200) verified despite 720p video output; see [hardware findings](docs/hardware.md#sensor-input-versus-video-output-2026-12-04).
 - Direct uncompressed 1280 × 720 NV12 frame capture from VPU channel 0, bypassing H.264; native JPEG capture limited to 640 × 368 in tested configurations. See [imaging pipeline and capture experiments](docs/hardware.md#imaging-pipeline-and-direct-frame-capture-2026-12-04).
 - Local human-detection overlays, three embedded detection model files, runtime threshold queries and live AI diagnostics; see [AI research](docs/ai-detection.md).
 - Hidden local CLI command inventory and diagnostic monitor; see [hidden commands](docs/hidden-commands.md).
 - Identification and unpacking of UPX-packed ARM firmware executables.
 - Successful local SSH public-key login to both research units running an owner-installed Dropbear build.
 - Stable SSH server identity after restart on both units, without disabling host-key verification.
-- Colour video observed after dark and after an initial power cycle on CAM2; forced DAY commands accepted on both units.
-- Successful service startup on a nominal 256 MB FAT32 card; card-free boot on CAM2 left local services unavailable.
+- Colour video observed after dark and after an initial power cycle on one test unit; forced DAY commands accepted on both units.
+- Successful service startup on a nominal 256 MB FAT32 card; a card-free boot left local services unavailable.
 - Original DOOM shareware running natively on the FH8616 via SSH terminal rendering; see [the DOOM experiment](docs/doom.md) and [video demonstration (YouTube Shorts)](https://www.youtube.com/shorts/MVJxiNtdoxY).
 
 ## Tested hardware
@@ -76,7 +76,7 @@ For a camera you own, connected to a trusted local network:
 | Feature | Status |
 |---|---|
 | RTSP playback | Demonstrated |
-| Local custom audio and text-to-speech playback | Demonstrated on CAM2 |
+| Local custom audio and text-to-speech playback | Demonstrated |
 | Native JPEG capture | Demonstrated at 640 × 368 |
 | Uncompressed VPU frame capture | Demonstrated at 1280 × 720, NV12 |
 | Native 1600 × 1200 image capture | Not demonstrated; resolution override not attempted |
@@ -85,9 +85,9 @@ For a camera you own, connected to a trusted local network:
 | SSH key login | Demonstrated after local installation |
 | Reproducible SSH installation package | Pending source review |
 | SSH persistence after reboot | Demonstrated on both units with SD installed |
-| Local services without SD card | Unavailable on tested CAM2 card-free boot |
+| Local services without SD card | Unavailable in a card-free boot test |
 | Image rotation persistence | Not verified |
-| Colour imaging after dark | Demonstrated on CAM2, including an initial power cycle; commands accepted on CAM1; its low-light and persistence checks remain open |
+| Colour imaging after dark | Demonstrated on one test unit, including an initial power cycle; commands accepted on both units, with low-light and persistence checks still open on the second |
 | Local human detection and OSD | Human-following overlay observed; model-specific detection counts not yet captured |
 | Embedded AI models and runtime thresholds | Three model files and threshold queries verified |
 | Live AI diagnostics and motion coordinates | Demonstrated |
