@@ -1,6 +1,6 @@
 # Built-in AI and object detection
 
-Research date: 2026-12-04. Tested on CAM2, QianNiao QN-L23PA0904 / FH8616, firmware 20250721.1640, with local SSH and cloud disabled during testing. No firmware replacement was required.
+Research date: 2026-12-04. Tested on a test unit, QianNiao QN-L23PA0904 / FH8616, firmware 20250721.1640, with local SSH and cloud disabled during testing. No firmware replacement was required.
 
 ## Model files
 
