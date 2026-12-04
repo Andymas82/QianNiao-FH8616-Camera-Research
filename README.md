@@ -14,6 +14,7 @@ This independent research project explores inexpensive QianNiao cameras using lo
 - PTZ control from Windows PowerShell.
 - ONVIF home-position experiments.
 - Embedded Linux diagnostics and filesystem observations.
+- Local speaker playback of custom AAC audio and PC-generated text-to-speech over SSH; see [audio playback](docs/audio-playback.md).
 - Approximately 2 MP GC2375 sensor input (1600 × 1200) verified on CAM2 despite 720p video output; see [hardware findings](docs/hardware.md#sensor-input-versus-video-output-2026-12-04).
 - Direct uncompressed 1280 × 720 NV12 frame capture from VPU channel 0, bypassing H.264; native JPEG capture limited to 640 × 368 in tested configurations. See [imaging pipeline and capture experiments](docs/hardware.md#imaging-pipeline-and-direct-frame-capture-2026-12-04).
 - Local human-detection overlays, three embedded detection model files, runtime threshold queries and live AI diagnostics; see [AI research](docs/ai-detection.md).
@@ -65,6 +66,7 @@ For a camera you own, connected to a trusted local network:
 | [SSH research](docs/ssh.md) | Embedded Linux access milestone and limitations |
 | [Built-in AI and object detection](docs/ai-detection.md) | Model files, thresholds, detector masks and experimental results |
 | [Hidden CLI commands](docs/hidden-commands.md) | Local commands, live diagnostics and verification limits |
+| [Local audio playback and text-to-speech](docs/audio-playback.md) | Built-in player, custom AAC, offline speech synthesis |
 | [DOOM on a $6 camera](docs/doom.md) | ARMv6 cross-compilation, terminal gameplay and limitations |
 | [Research timeline](docs/research-timeline.md) | Experimental history |
 | [Security](SECURITY.md) | Safe handling of devices and research artifacts |
@@ -74,6 +76,7 @@ For a camera you own, connected to a trusted local network:
 | Feature | Status |
 |---|---|
 | RTSP playback | Demonstrated |
+| Local custom audio and text-to-speech playback | Demonstrated on CAM2 |
 | Native JPEG capture | Demonstrated at 640 × 368 |
 | Uncompressed VPU frame capture | Demonstrated at 1280 × 720, NV12 |
 | Native 1600 × 1200 image capture | Not demonstrated; resolution override not attempted |
