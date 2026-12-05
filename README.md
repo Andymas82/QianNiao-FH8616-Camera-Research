@@ -10,6 +10,8 @@ This independent research project explores inexpensive QianNiao cameras using lo
 
 ## Highlights
 
+- **Offline AI voice control:** the camera recognizes spoken English commands using a local DS-CNN model and moves its own PTZ motors; see [voice control experiment](docs/voice-control.md).
+
 - Local RTSP video playback without relying on the companion app for playback.
 - PTZ control from Windows PowerShell.
 - ONVIF home-position experiments.
@@ -67,6 +69,7 @@ For a camera you own, connected to a trusted local network:
 | [Built-in AI and object detection](docs/ai-detection.md) | Model files, thresholds, detector masks and experimental results |
 | [Hidden CLI commands](docs/hidden-commands.md) | Local commands, live diagnostics and verification limits |
 | [Local audio playback and text-to-speech](docs/audio-playback.md) | Built-in player, custom AAC, offline speech synthesis |
+| [Offline AI voice control](docs/voice-control.md) | Local microphone, quantized DS-CNN, live keyword recognition and PTZ |
 | [DOOM on a $6 camera](docs/doom.md) | ARMv6 cross-compilation, terminal gameplay and limitations |
 | [Research timeline](docs/research-timeline.md) | Experimental history |
 | [Security](SECURITY.md) | Safe handling of devices and research artifacts |
@@ -93,6 +96,7 @@ For a camera you own, connected to a trusted local network:
 | Live AI diagnostics and motion coordinates | Demonstrated |
 | Face, vehicle, sound detection | Discovered; operational detection not conclusively verified |
 | QR scanning and people counting | Discovered, not tested |
+| Offline AI voice control | Four recorded direction commands recognized in order; live voice-driven PTZ reported working |
 | DOOM-ASCII on camera | First-level rendering demonstrated; concurrent livestream reported |
 
 ## Reproducibility limits
