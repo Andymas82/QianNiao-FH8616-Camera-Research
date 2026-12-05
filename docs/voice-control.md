@@ -2,7 +2,7 @@
 
 Tested on 2026-12-05 on a personally owned QianNiao QN-L23PA0904 running firmware 20250721.1640.
 
-The camera recognizes spoken English commands locally and moves its own PTZ motors. No external computer is required for inference or movement after deployment. A Windows PC was used for cross-compilation and installation.
+The camera recognizes spoken keywords locally and moves its own PTZ motors. The tested model recognizes English keywords; the recognition language and vocabulary are determined by the trained model, not the camera hardware. No external computer is required for inference or movement after deployment. A Windows PC was used for cross-compilation and installation.
 
 ## Architecture
 
@@ -18,6 +18,12 @@ Built-in microphone
 ```
 
 The pretrained weights originate from [Arm ML-KWS-for-MCU](https://github.com/ARM-software/ML-KWS-for-MCU), whose deployment implementation uses quantized weights and CMSIS kernels. This experiment used a portable C adaptation for the ARM1176JZF-S, retaining the supplied weights. No model retraining or proprietary camera AI accelerator was required. The upstream project and adapted portions are subject to their applicable licenses (including Apache-2.0).
+
+The exact upstream deployment weights are in [ds_cnn_weights.h](https://github.com/ARM-software/ML-KWS-for-MCU/blob/master/Deployment/Source/NN/DS_CNN/ds_cnn_weights.h), containing quantized weights and biases used by the DS-CNN inference implementation.
+
+## Language and vocabulary
+
+The current English keyword vocabulary is a property of the pretrained model. Other languages or custom keywords could be supported by training or selecting a compatible keyword-spotting model, adapting its preprocessing and output labels as needed, and mapping those labels to PTZ commands. Because the weights in this implementation are compiled into the executable, changing the model requires rebuilding and redeploying it. Other languages have not yet been tested; this is keyword spotting, not general-purpose speech transcription.
 
 ## Audio and model
 
