@@ -12,6 +12,7 @@ This independent research project explores inexpensive QianNiao cameras using lo
 
 - **Offline AI voice control:** the camera recognizes spoken keywords using a local DS-CNN model ([pretrained quantized weights](https://github.com/ARM-software/ML-KWS-for-MCU/blob/master/Deployment/Source/NN/DS_CNN/ds_cnn_weights.h)) and moves its own PTZ motors. English was tested; the recognition language and vocabulary are determined by the model, not the camera hardware. See [voice control experiment](docs/voice-control.md).
 
+- **Wi-Fi 6 verified:** ESWIN ECR6600U USB radio, connected using 802.11ax on 2.4 GHz (2447 MHz, channel 8, 20 MHz); 5 GHz is not supported by the chipset. See [Wi-Fi hardware and capabilities](docs/wifi.md).
 - Local RTSP video playback without relying on the companion app for playback.
 - PTZ control from Windows PowerShell.
 - ONVIF home-position experiments.
@@ -37,6 +38,8 @@ This independent research project explores inexpensive QianNiao cameras using lo
 | Firmware | 20250721.1640 |
 | Companion app | V360 Pro |
 | Processor | Fullhan FH8616 / ARMv6L |
+| Wi-Fi chipset | ESWIN ECR6600U (USB, 2.4 GHz, 802.11b/g/n/ax) |
+| Verified Wi-Fi connection | 802.11ax, channel 8, 20 MHz |
 | Detected sensor input | 1600 × 1200 (1.92 MP) |
 | Current ISP / RTSP output | 1280 × 720 (0.92 MP) |
 | RTSP | TCP 8554 |
@@ -62,6 +65,7 @@ For a camera you own, connected to a trusted local network:
 | [Firmware binary unpacking](docs/firmware-unpacking.md) | UPX-packed executables, commands and SHA-256 fingerprints |
 | [Linux diagnostics](docs/linux-diagnostics.md) | Kernel, libraries, processes and imaging configuration |
 | [Network services](docs/network-services.md) | Observed ports and service status |
+| [Wi-Fi hardware and capabilities](docs/wifi.md) | ECR6600U, Linux driver, live Wi-Fi 6 diagnostics and 5 GHz limitation |
 | [RTSP playback](docs/rtsp.md) | SD card app.cfg, local video access and VLC playback |
 | [ONVIF PTZ](docs/onvif-ptz.md) | Movement, presets and imaging |
 | [Day/night mode](docs/day-night-mode.md) | Forced DAY commands, illumination and persistence limits |
@@ -79,6 +83,7 @@ For a camera you own, connected to a trusted local network:
 | Feature | Status |
 |---|---|
 | RTSP playback | Demonstrated |
+| Wi-Fi 6 (802.11ax) | Verified on one unit at 2447 MHz, 20 MHz |
 | Local custom audio and text-to-speech playback | Demonstrated |
 | Native JPEG capture | Demonstrated at 640 × 368 |
 | Uncompressed VPU frame capture | Demonstrated at 1280 × 720, NV12 |
