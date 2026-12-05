@@ -10,7 +10,7 @@ This independent research project explores inexpensive QianNiao cameras using lo
 
 ## Highlights
 
-- **Offline AI voice control:** the camera recognizes spoken English commands using a local DS-CNN model and moves its own PTZ motors; see [voice control experiment](docs/voice-control.md).
+- **Offline AI voice control:** the camera recognizes spoken keywords using a local DS-CNN model ([pretrained quantized weights](https://github.com/ARM-software/ML-KWS-for-MCU/blob/master/Deployment/Source/NN/DS_CNN/ds_cnn_weights.h)) and moves its own PTZ motors. English was tested; the recognition language and vocabulary are determined by the model, not the camera hardware. See [voice control experiment](docs/voice-control.md).
 
 - Local RTSP video playback without relying on the companion app for playback.
 - PTZ control from Windows PowerShell.
