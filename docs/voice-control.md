@@ -49,6 +49,8 @@ Scores are quantized model outputs, not percentages or calibrated probabilities.
 
 ## Live recognition and movement
 
+[Video demonstration (YouTube Shorts)](https://www.youtube.com/shorts/YaYvE3pxSgc)
+
 A subsequent native program combined continuous local audio reception with inference, without writing intermediate WAV files. Separate audio and inference threads were used in the experimental implementation. Live recognition produced LEFT and RIGHT outputs; repeated LEFT detections were observed in the initial version.
 
 The PTZ version added local ONVIF movement using profile PROFILE_000 and HTTP Digest authentication. The intended movement settings were speed 0.25, a 350 ms pulse and a subsequent Stop request. A manual test returned:
