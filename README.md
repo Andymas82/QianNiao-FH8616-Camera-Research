@@ -118,6 +118,11 @@ Explore one application at **[XmasMess.com](https://xmasmess.com)**.
 
 This repository is standalone and does not contain the application's private implementation.
 
+### Practical examples
+
+- **PS5 DualSense PTZ control:** a Bluetooth-connected controller on Windows 11 drives the camera via Python and local ONVIF, with analog-stick movement, D-pad control and terminal command feedback. See [gamepad control notes](docs/onvif-ptz.md#ps5-dualsense-control).
+- **Offline voice control:** [native on-camera keyword recognition and PTZ control](docs/voice-control.md).
+
 ## Responsible research
 
 Use these materials only with devices you own or have permission to investigate. Keep camera services on a trusted LAN. Do not publish private keys, credentials, device configuration databases or proprietary firmware. See [SECURITY.md](SECURITY.md).
