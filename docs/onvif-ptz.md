@@ -49,3 +49,14 @@ Imaging capabilities and IR-cut settings were investigated. Image orientation pe
 On 2026-12-07, a Bluetooth-connected PS5 DualSense controller was used on Windows 11 to move a personally owned camera through its existing ONVIF PTZ service. The Python prototype uses pygame-ce and requests; no SSH or firmware changes are required.
 
 The prototype maps the left stick and D-pad to PTZ movement, requests Stop when released, and displays commands in the terminal. Triangle and Cross were assigned to SetHomePosition and GotoHomePosition respectively; successful storage and recall using those buttons have not been independently confirmed. This is a practical application of existing ONVIF support rather than a new firmware capability.
+
+### Running the example
+
+Download [dualsense_camera.py](../scripts/python/dualsense_camera.py), pair the controller with Windows over Bluetooth, and install the dependencies:
+
+```powershell
+python -m pip install pygame-ce requests
+python dualsense_camera.py --host YOUR-CAM-IP --username YOUR-USERNAME
+```
+
+Enter the camera password when prompted. The default ONVIF port is 6688 and profile is PROFILE_000; override with `--port` and `--profile` if needed. The PTZ service path is specific to the tested firmware. Triangle overwrites the camera's existing HOME position if supported. Verify button mapping, direction and stopping behavior before extended use. The published parameterized version has not been re-tested against the physical camera. Use only on authorized devices on a trusted LAN.
