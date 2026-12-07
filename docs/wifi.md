@@ -123,6 +123,10 @@ The radio firmware reported version 1.1.2B04P01T13. The stock iwpriv utility did
 | Concurrent station and monitor operation | Not established |
 | Collection or cloud transmission of radio metadata | No evidence obtained |
 
+### Diagnostic source code
+
+The original tested [wifi_probe.c](../scripts/wifi_probe.c) is available for inspection. It is an ARM EABI, libc-free diagnostic prototype that requests generic netlink family information and an nl80211 wireless PHY dump only. It does not activate monitor mode, capture wireless frames, or send data to an external server. The interface-combination decoder is incomplete; the source is specific to the tested ARM/Linux environment. No precompiled executable is distributed here.
+
 ### Security implications
 
 If operational, monitor mode could expose nearby wireless metadata such as transmitter identifiers, frame timing, activity and potentially signal strength. This could create privacy risks when combined with the camera's existing audio, video and person-detection capabilities. Encryption limits access to protected payloads; monitor mode does not by itself reveal passwords or decrypt HTTPS or WPA-protected traffic. MAC randomization also limits device tracking.
