@@ -10,7 +10,7 @@ This independent research project explores inexpensive QianNiao cameras using lo
 
 ## Highlights
 
-- **Offline AI voice control:** the camera recognizes spoken keywords using a local DS-CNN model ([pretrained quantized weights](https://github.com/ARM-software/ML-KWS-for-MCU/blob/master/Deployment/Source/NN/DS_CNN/ds_cnn_weights.h)) and moves its own PTZ motors. English was tested; the recognition language and vocabulary are determined by the model, not the camera hardware. See [voice control experiment](docs/voice-control.md).
+- **Offline AI voice control:** the camera recognizes spoken keywords using a local DS-CNN model ([pretrained quantized weights](https://github.com/ARM-software/ML-KWS-for-MCU/blob/master/Deployment/Source/NN/DS_CNN/ds_cnn_weights.h)) and moves its own PTZ motors. English was tested; the recognition language and vocabulary are determined by the model, not the camera hardware. See [voice control experiment](docs/voice-control.md) and [video demonstration](https://www.youtube.com/shorts/YaYvE3pxSgc).
 
 - **Wi-Fi monitor mode advertised by the stock driver:** verified through a read-only nl80211 query; raw frame reception and concurrent streaming remain untested. See [monitor mode findings and privacy implications](docs/wifi.md#monitor-mode-capability-2026-12-07).
 - **Wi-Fi 6 verified:** ESWIN ECR6600U USB radio, connected using 802.11ax on 2.4 GHz (2447 MHz, channel 8, 20 MHz); 5 GHz is not supported by the chipset. See [Wi-Fi hardware and capabilities](docs/wifi.md).
@@ -120,7 +120,7 @@ This repository is standalone and does not contain the application's private imp
 
 ### Practical examples
 
-- **PS5 DualSense PTZ control:** a Bluetooth-connected controller on Windows 11 drives the camera via Python and local ONVIF, with analog-stick movement, D-pad control and terminal command feedback. See [gamepad control notes](docs/onvif-ptz.md#ps5-dualsense-control).
+- **PS5 DualSense PTZ control:** a Bluetooth-connected controller on Windows 11 drives the camera via Python and local ONVIF, with analog-stick movement, D-pad control and terminal command feedback. See [gamepad control notes](docs/onvif-ptz.md#ps5-dualsense-control) and [video demonstration](https://www.youtube.com/shorts/nM0s6umCE78).
 - **Offline voice control:** [native on-camera keyword recognition and PTZ control](docs/voice-control.md).
 
 ## Responsible research
