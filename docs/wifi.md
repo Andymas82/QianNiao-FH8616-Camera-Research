@@ -85,6 +85,50 @@ The USB device path may vary. The stock shell did not have iwconfig. No settings
 
 Wi-Fi generation and radio frequency are different properties. Wi-Fi 6 can operate on 2.4 GHz. The ECR6600U-based module specifications describe a single-band 2.4 GHz radio (2.4–2.4835 GHz), so 5 GHz support is not expected to be achievable by firmware changes alone. The exact camera module PCB part number has not been independently identified, and alternative radio hardware has not been tested.
 
+## Monitor mode capability (2026-12-07)
+
+A read-only diagnostic on one personally owned unit confirmed that the installed stock ECR6600U driver advertises monitor mode through the Linux nl80211 interface. A temporary ARMv6 diagnostic executable (`wifi_probe`) queried the registered wireless PHY without changing interface modes, radio settings, driver or firmware.
+
+Selected output:
+
+```text
+nl80211 family: 19
+PHY: phy0
+Supported interface modes:
+  managed
+  AP
+  AP_VLAN
+  monitor
+  P2P-client
+  P2P-GO
+```
+
+The reported frequencies were 2412–2472 MHz in 5 MHz steps, plus 2484 MHz. No 5 GHz frequencies were advertised. Reported frequencies do not imply that every channel is legally usable in the current regulatory domain.
+
+Both wlan0 and wlan1 resolve to the same physical radio (phy0). During testing wlan0 was associated and wlan1 was down with zero traffic. The loaded driver exposed these symbols:
+
+```text
+ecrnx_cfg80211_set_monitor_channel
+ecrnx_send_config_monitor_req
+ecrnx_cfg80211_change_iface
+ecrnx_cfg80211_add_iface
+```
+
+The radio firmware reported version 1.1.2B04P01T13. The stock iwpriv utility did not expose a dedicated monitor or sniffer command. The probe detected interface-combination attributes but did not decode them.
+
+| Finding | Status |
+|---|---|
+| Monitor mode advertised by installed driver | Verified via nl80211 |
+| Actual reception of raw 802.11 frames | Not tested |
+| Concurrent station and monitor operation | Not established |
+| Collection or cloud transmission of radio metadata | No evidence obtained |
+
+### Security implications
+
+If operational, monitor mode could expose nearby wireless metadata such as transmitter identifiers, frame timing, activity and potentially signal strength. This could create privacy risks when combined with the camera's existing audio, video and person-detection capabilities. Encryption limits access to protected payloads; monitor mode does not by itself reveal passwords or decrypt HTTPS or WPA-protected traffic. MAC randomization also limits device tracking.
+
+Driver capability alone is not evidence of surveillance, a backdoor, or collection by the manufacturer. No monitor interface was activated and no wireless frames were captured in this experiment. Further operational testing should be confined to an isolated, authorized test network. Network isolation and blocking unnecessary outbound internet access can reduce exposure but cannot prevent passive radio reception.
+
 ## References
 
 - [ESWIN Linux driver repository](https://github.com/eswincomputing/eswin_6600u) — reference source, not a verified exact match to the camera's installed build.
