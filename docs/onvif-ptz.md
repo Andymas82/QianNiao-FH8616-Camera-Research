@@ -41,3 +41,9 @@ Earlier PTZ experiments reported successful `SetPreset` and `GotoPreset` with to
 ## Imaging
 
 Imaging capabilities and IR-cut settings were investigated. Image orientation persistence, impact on movement axes and manual night-mode switching remain open. No universal flip command is claimed.
+
+## PS5 DualSense control
+
+On 2026-12-07, a Bluetooth-connected PS5 DualSense controller was used on Windows 11 to move a personally owned camera through its existing ONVIF PTZ service. The Python prototype uses pygame-ce and requests; no SSH or firmware changes are required.
+
+The prototype maps the left stick and D-pad to PTZ movement, requests Stop when released, and displays commands in the terminal. Triangle and Cross were assigned to SetHomePosition and GotoHomePosition respectively; successful storage and recall using those buttons have not been independently confirmed. This is a practical application of existing ONVIF support rather than a new firmware capability.
